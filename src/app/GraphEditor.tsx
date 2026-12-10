@@ -64,6 +64,7 @@ function GraphEditorCanvas({
     const definition = registry.require(instance.componentType, instance.componentVersion);
     return {
       id: instance.id,
+      selected: instance.id === selectedNodeId,
       type: "component",
       position: graph.editorLayout.positions[instance.id] ?? { x: 0, y: 0 },
       width: graph.editorLayout.sizes[instance.id]?.width,
@@ -81,7 +82,7 @@ function GraphEditorCanvas({
         },
       } satisfies ComponentNodeData,
     };
-  }), [graph, onCommitGraph, onInputChange, registry, runtime]);
+  }), [graph, onCommitGraph, onInputChange, registry, runtime, selectedNodeId]);
   const [nodes, setNodes] = useState<ComponentFlowNode[]>(graphNodes);
 
   const graphEdges = useMemo<Edge[]>(() => graph.connections.map((connection) => ({
