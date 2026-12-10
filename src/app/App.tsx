@@ -265,7 +265,7 @@ function AppHeader({
   return (
     <header className="app-header">
       <div className="brand-project">
-        <div className="brand-lockup"><ComponentGlyph kind="brand" className="brand-glyph" /><span>Malleable</span></div>
+        <a className="brand-lockup brand-home-link" href={import.meta.env.BASE_URL} aria-label="Back to Malleable project home"><ComponentGlyph kind="brand" className="brand-glyph" /><span>Malleable</span></a>
         <span className="header-divider" aria-hidden="true" />
         <label className="project-picker" aria-label="Current application">
           <select value={graph.id} onChange={(event) => onAppChange(event.currentTarget.value)}>
