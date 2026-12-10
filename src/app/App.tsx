@@ -29,6 +29,7 @@ export function App() {
   const [selectedNodeId, setSelectedNodeId] = useState<string>();
   const [selectedEdgeId, setSelectedEdgeId] = useState<string>();
   const [notice, setNotice] = useState<string>();
+  const [compactPanel, setCompactPanel] = useState<"library" | "inspector" | undefined>();
 
   const graph = activeGraph(workspace);
   const checkpoint = activeCheckpoint(workspace);
@@ -139,7 +140,7 @@ export function App() {
   const appOptions = Object.values(workspace.apps).map((app) => app.history.present);
 
   return (
-    <div className={`app-shell app-shell--${mode}`}>
+    <div className={`app-shell app-shell--${mode} ${compactPanel ? `app-shell--panel-${compactPanel}` : ""}`}>
       <AppHeader
         graph={graph}
         mode={mode}
@@ -154,6 +155,12 @@ export function App() {
         onRedo={redo}
         onExport={() => setExportOpen(true)}
       />
+
+      {mode !== "display" && <nav className="compact-panel-tabs" aria-label="Studio panels">
+        <button type="button" aria-pressed={compactPanel === "library"} onClick={() => setCompactPanel(compactPanel === "library" ? undefined : "library")}>{mode === "dev" ? "Runtime" : "Components"}</button>
+        <button type="button" aria-pressed={compactPanel === "inspector"} onClick={() => setCompactPanel(compactPanel === "inspector" ? undefined : "inspector")}>Properties</button>
+        {compactPanel && <button type="button" onClick={() => setCompactPanel(undefined)}>Back to canvas</button>}
+      </nav>}
 
       {mode === "display" ? (
         <DisplayRenderer graph={graph} runtime={runtime} registry={componentRegistry} onInputChange={changeInput} />

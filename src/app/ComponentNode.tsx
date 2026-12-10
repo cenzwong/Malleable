@@ -35,7 +35,7 @@ export function ComponentNode({ id, data, selected, width, height }: NodeProps<C
       {selected && (
         <NodeResizer
           minWidth={definition.presentation?.minWidth ?? 190}
-          minHeight={72}
+          minHeight={definition.renderer === "calculation" ? 75 + portRows * 30 : 92}
           maxWidth={definition.presentation?.maxWidth ?? 680}
           isVisible
           lineClassName="resize-line"
@@ -75,16 +75,15 @@ export function ComponentNode({ id, data, selected, width, height }: NodeProps<C
             {Array.from({ length: portRows }, (_, index) => {
               const input = inputPorts[index];
               const output = outputPorts[index];
-              const top = 62 + index * 30;
               return (
                 <div className="logic-port-row" key={`${input?.id ?? ""}-${output?.id ?? ""}`}>
                   <span className="logic-port-label logic-port-label--input">
-                    {input && <Handle type="target" position={Position.Left} id={input.id} className="node-handle" style={{ top }} isConnectable />}
+                    {input && <Handle type="target" position={Position.Left} id={input.id} className="node-handle" isConnectable />}
                     {input?.name}
                   </span>
                   <span className="logic-port-label logic-port-label--output">
                     {output?.name}
-                    {output && <Handle type="source" position={Position.Right} id={output.id} className="node-handle" style={{ top }} isConnectable />}
+                    {output && <Handle type="source" position={Position.Right} id={output.id} className="node-handle" isConnectable />}
                   </span>
                 </div>
               );
